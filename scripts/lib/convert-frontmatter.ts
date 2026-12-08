@@ -47,7 +47,7 @@ function normalizeUpdatedAt(value: unknown): string {
     return value.toISOString();
   }
   if (typeof value === "string") {
-    return value;
+    return value.trim();
   }
   return "";
 }
@@ -118,11 +118,16 @@ export function convertFrontmatter(outputPath?: string) {
       parseBoolean(existingData.ignorePublish) ??
       false;
 
+    const updatedAt =
+      normalizeUpdatedAt(existingData.updated_at) ||
+      normalizeUpdatedAt(dataCloned.updated_at) ||
+      new Date().toISOString();
+
     const orderedData: Record<string, unknown> = {
       title: dataCloned.title == null ? "" : String(dataCloned.title),
       tags: Array.from(dedupedTags.values()),
       private: !Boolean(dataCloned.published),
-      updated_at: normalizeUpdatedAt(existingData.updated_at),
+      updated_at: updatedAt,
       id: normalizeOptionalString(existingData.id),
       organization_url_name: organizationUrlName,
       slide,

@@ -2,7 +2,7 @@
 title: ブログエディターをつくったのでテストで記事を投稿してみる
 tags: []
 private: true
-updated_at: ''
+updated_at: '2026-12-08T07:41:42.897Z'
 id: null
 organization_url_name: null
 slide: false

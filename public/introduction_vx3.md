@@ -5,7 +5,7 @@ tags:
   - ether
   - etherium
 private: true
-updated_at: ''
+updated_at: '2026-12-08T07:41:42.448Z'
 id: null
 organization_url_name: null
 slide: false
